@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Minuut Website</title>
+</head>
+<body>
+  <h1 id="content"></h1>
+
+  <script>
+    const items = [
+      "Welkom 👋",
+      "Het is tijd voor koffie ☕",
+      "Nieuwe minuut, nieuwe content 🔄",
+      "Blijf kijken 👀",
+      "Alles verandert ⏳"
+    ];
+
+    function update() {
+      const now = new Date();
+      const minute = now.getMinutes();
+      const index = minute % items.length;
+
+      document.getElementById("content").innerText = items[index];
+    }
+
+    update();
+    setInterval(update, 60 * 1000); // elke minuut
+  </script>
+</body>
+</html>
